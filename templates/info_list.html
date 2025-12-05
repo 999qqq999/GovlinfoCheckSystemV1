@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}政府信息检查系统 - 信息列表{% endblock %}
+
+{% block content_title %}信息列表{% endblock %}
+
+{% block content %}
+<div class="layui-btn-container">
+  <a href="{{ url_for('main.info_add') }}" class="layui-btn layui-btn-normal">添加信息</a>
+  <button class="layui-btn layui-btn-primary">批量删除</button>
+  <button class="layui-btn layui-btn-primary">批量审核</button>
+</div>
+
+<table class="layui-table">
+  <thead>
+    <tr>
+      <th><input type="checkbox" name="" lay-skin="primary" lay-filter="allChoose"></th>
+      <th>ID</th>
+      <th>标题</th>
+      <th>作者</th>
+      <th>创建时间</th>
+      <th>状态</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for info in infos %}
+    <tr>
+      <td><input type="checkbox" name="" lay-skin="primary"></td>
+      <td>{{ info.id }}</td>
+      <td>{{ info.title }}</td>
+      <td>{{ info.author }}</td>
+      <td>{{ info.create_time.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      <td>
+        {% if info.status == 0 %}
+        <span class="layui-badge">待审核</span>
+        {% elif info.status == 1 %}
+        <span class="layui-badge layui-badge-normal">已通过</span>
+        {% else %}
+        <span class="layui-badge layui-badge-danger">已拒绝</span>
+        {% endif %}
+      </td>
+      <td>
+        <a href="{{ url_for('main.info_detail', id=info.id) }}" class="layui-btn layui-btn-xs">查看</a>
+        <a href="{{ url_for('main.info_edit', id=info.id) }}" class="layui-btn layui-btn-xs layui-btn-normal">编辑</a>
+        <a href="{{ url_for('main.info_delete', id=info.id) }}" class="layui-btn layui-btn-xs layui-btn-danger">删除</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+{% block scripts %}
+<script>
+layui.use(['table', 'form'], function(){  
+  var table = layui.table;
+  var form = layui.form;
+  
+  //全选
+  form.on('checkbox(allChoose)', function(data){    
+    var child = $(data.elem).parents('table').find('tbody input[type="checkbox"]');
+    child.each(function(index, item){      
+      item.checked = data.elem.checked;
+    });
+    form.render('checkbox');
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="layui-card">
+    <div class="layui-card-header">后台管理首页</div>
+    <div class="layui-card-body">
+        <div class="layui-row layui-col-space15">
+            <div class="layui-col-md4">
+                <div class="layui-card">
+                    <div class="layui-card-body layui-bg-green">
+                        <div class="layui-row">
+                            <div class="layui-col-md8">
+                                <div class="layui-card-text" style="font-size: 28px; color: white;">{{ total_users }}</div>
+                                <div class="layui-card-text" style="color: white;">总用户数</div>
+                            </div>
+                            <div class="layui-col-md4" style="text-align: center;">
+                                <i class="layui-icon layui-icon-user" style="font-size: 48px; color: white;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="layui-col-md4">
+                <div class="layui-card">
+                    <div class="layui-card-body layui-bg-blue">
+                        <div class="layui-row">
+                            <div class="layui-col-md8">
+                                <div class="layui-card-text" style="font-size: 28px; color: white;">{{ total_infos }}</div>
+                                <div class="layui-card-text" style="color: white;">总信息数</div>
+                            </div>
+                            <div class="layui-col-md4" style="text-align: center;">
+                                <i class="layui-icon layui-icon-file" style="font-size: 48px; color: white;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="layui-col-md4">
+                <div class="layui-card">
+                    <div class="layui-card-body layui-bg-orange">
+                        <div class="layui-row">
+                            <div class="layui-col-md8">
+                                <div class="layui-card-text" style="font-size: 28px; color: white;">{{ total_admins }}</div>
+                                <div class="layui-card-text" style="color: white;">管理员数</div>
+                            </div>
+                            <div class="layui-col-md4" style="text-align: center;">
+                                <i class="layui-icon layui-icon-group" style="font-size: 48px; color: white;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

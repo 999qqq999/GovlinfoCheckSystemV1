@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}政企智能舆情分析报告生成智能体应用系统 - 登录{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #f2f2f2;
+  }
+  .login-container {
+    max-width: 450px;
+    margin: 100px auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+  }
+  .login-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .login-header .logo {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    background-color: #1E9FFF;
+    border-radius: 50%;
+    line-height: 80px;
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 15px;
+  }
+  .login-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+  }
+  .login-header p {
+    margin: 5px 0 0;
+    color: #999;
+  }
+  .captcha-container {
+    display: flex;
+    gap: 10px;
+  }
+  .captcha-container .layui-input {
+    flex: 1;
+  }
+  .captcha-container img {
+    width: 120px;
+    height: 38px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .login-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #999;
+  }
+  .layui-form-item .layui-input-inline {
+    width: 100%;
+  }
+</style>
+
+<div class="login-container">
+  <div class="login-header">
+    <div class="logo">📊</div>
+    <h2>政企智能舆情分析报告生成智能体应用系统</h2>
+    <p>请输入您的账号信息</p>
+  </div>
+  
+  <form class="layui-form" action="{{ url_for('main.login') }}" method="post">
+    <div class="layui-form-item">
+      <div class="layui-input-inline">
+        <input type="text" name="username" required lay-verify="required" placeholder="用户名/工号" autocomplete="off" class="layui-input">
+      </div>
+    </div>
+    
+    <div class="layui-form-item">
+      <div class="layui-input-inline">
+        <input type="password" name="password" required lay-verify="required" placeholder="密码" autocomplete="off" class="layui-input">
+      </div>
+    </div>
+    
+    <div class="layui-form-item">
+      <div class="captcha-container">
+        <div class="layui-input-inline">
+          <input type="text" name="captcha" required lay-verify="required" placeholder="验证码" autocomplete="off" class="layui-input">
+        </div>
+        <img src="{{ url_for('main.captcha') }}" alt="验证码" onclick="this.src='{{ url_for('main.captcha') }}?' + Math.random()">
+      </div>
+    </div>
+    
+    <div class="layui-form-item" style="margin-bottom: 20px;">
+      <div class="layui-input-inline">
+        <input type="checkbox" name="remember" lay-skin="primary" title="记住我">
+        <a href="#" style="float: right; color: #1E9FFF;">忘记密码?</a>
+      </div>
+    </div>
+    
+    <div class="layui-form-item">
+      <div class="layui-input-inline" style="width: 100%;">
+        <button class="layui-btn layui-btn-fluid" lay-submit lay-filter="login-form" style="background-color: #1E9FFF; font-size: 16px;">安全登录</button>
+      </div>
+    </div>
+  </form>
+  
+  <div class="login-footer">
+    <p>登录即表示您同意我们的<u>服务条款</u>和<u>隐私政策</u></p>
+    <p>技术支持: 400-123-4567 | 工作时间: 周一至周五 9:00-18:00</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// 检查layui是否加载成功，如果未加载则尝试重新加载
+if (typeof layui === 'undefined') {
+    console.log('layui未加载，尝试重新加载...');
+    var script = document.createElement('script');
+    script.src = '{{ url_for('static', filename='layui/layui.js') }}';
+    script.onload = function() {
+        initLayui();
+    };
+    document.head.appendChild(script);
+} else {
+    initLayui();
+}
+
+function initLayui() {
+    layui.use('form', function(){
+        var form = layui.form;
+        
+        //监听提交
+        form.on('submit(login-form)', function(data){
+            return true;
+        });
+    });
+}
+</script>
+{% endblock %}

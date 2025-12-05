@@ -1,0 +1,30 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="layui-card">
+    <div class="layui-card-header">角色管理</div>
+    <div class="layui-card-body">
+        <table class="layui-table">
+            <thead>
+                <tr>
+                    <th>角色ID</th>
+                    <th>角色名称</th>
+                    <th>角色描述</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for role in roles %}
+                <tr>
+                    <td>{{ role.id }}</td>
+                    <td>{{ role.name }}</td>
+                    <td>{{ role.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="layui-alert layui-bg-blue">
+            <strong>说明：</strong>当前系统仅支持预设的两种角色，角色权限不可修改。如果需要更复杂的角色权限管理，请考虑扩展系统功能。
+        </div>
+    </div>
+</div>
+{% endblock %}

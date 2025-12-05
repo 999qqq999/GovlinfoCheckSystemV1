@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理 - {{ app_name }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/layui@2.7.6/dist/css/layui.css">
+    <script src="https://cdn.jsdelivr.net/npm/layui@2.7.6/dist/layui.js"></script>
+    <style>
+        .admin-header {
+            background-color: #393D49;
+            color: white;
+            height: 60px;
+            line-height: 60px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-side {
+            width: 200px;
+            height: 100%;
+            background-color: #393D49;
+            position: fixed;
+            left: 0;
+            top: 60px;
+            bottom: 0;
+            overflow-y: auto;
+        }
+        .admin-main {
+            margin-left: 200px;
+            margin-top: 60px;
+            padding: 20px;
+        }
+        .layui-nav-tree .layui-nav-item a {
+            color: #C2C2C2;
+        }
+        .layui-nav-tree .layui-nav-itemed > a,
+        .layui-nav-tree .layui-nav-item > a:hover {
+            background-color: #009688;
+            color: white;
+        }
+        .layui-nav-tree .layui-nav-child a:hover {
+            background-color: #009688;
+            color: white;
+        }
+        .user-info {
+            color: white;
+            padding: 0 15px;
+        }
+        .user-info a {
+            color: white;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="admin-header">
+        <div class="logo">
+            <h1 style="margin: 0; font-size: 20px;">{{ app_name }}</h1>
+        </div>
+        <div class="user-info">
+            <span>{{ current_user.username }}</span>
+            <a href="{{ url_for('main.logout') }}">退出登录</a>
+        </div>
+    </div>
+    
+    <!-- 左侧菜单栏 -->
+    <div class="admin-side">
+        <ul class="layui-nav layui-nav-tree" lay-filter="admin-nav">
+            <li class="layui-nav-item layui-nav-itemed">
+                <a href="#">后台管理</a>
+                <dl class="layui-nav-child">
+                    <dd><a href="{{ url_for('main.admin_index') }}">首页</a></dd>
+                </dl>
+            </li>
+            <li class="layui-nav-item layui-nav-itemed">
+                <a href="#">用户管理</a>
+                <dl class="layui-nav-child">
+                    <dd><a href="{{ url_for('main.admin_user_list') }}">用户列表</a></dd>
+                    <dd><a href="{{ url_for('main.admin_user_add') }}">添加用户</a></dd>
+                </dl>
+            </li>
+            <li class="layui-nav-item layui-nav-itemed">
+                <a href="#">角色管理</a>
+                <dl class="layui-nav-child">
+                    <dd><a href="{{ url_for('main.admin_role_list') }}">角色列表</a></dd>
+                </dl>
+            </li>
+            <li class="layui-nav-item layui-nav-itemed">
+                <a href="#">系统设置</a>
+                <dl class="layui-nav-child">
+                    <dd><a href="{{ url_for('main.admin_system_setting') }}">系统设置</a></dd>
+                </dl>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="admin-main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="layui-alert layui-bg-{{ 'green' if category == 'success' else 'red' if category == 'error' else 'orange' }}" style="margin-bottom: 20px;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+    <script>
+        layui.use('element', function() {
+            var element = layui.element;
+        });
+    </script>
+</body>
+</html>

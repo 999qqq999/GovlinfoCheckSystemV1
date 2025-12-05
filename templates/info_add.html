@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}政府信息检查系统 - 添加信息{% endblock %}
+
+{% block content_title %}添加政府信息{% endblock %}
+
+{% block content %}
+<form class="layui-form" action="" method="post">
+  <div class="layui-form-item">
+    <label class="layui-form-label">标题</label>
+    <div class="layui-input-block">
+      <input type="text" name="title" required lay-verify="required" placeholder="请输入信息标题" autocomplete="off" class="layui-input">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">作者</label>
+    <div class="layui-input-block">
+      <input type="text" name="author" required lay-verify="required" placeholder="请输入作者姓名" autocomplete="off" class="layui-input">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">内容</label>
+    <div class="layui-input-block">
+      <textarea name="content" required lay-verify="required" placeholder="请输入信息内容" class="layui-textarea" rows="10"></textarea>
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">状态</label>
+    <div class="layui-input-block">
+      <input type="radio" name="status" value="0" title="待审核" checked>
+      <input type="radio" name="status" value="1" title="已通过">
+      <input type="radio" name="status" value="2" title="已拒绝">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <div class="layui-input-block">
+      <button class="layui-btn" lay-submit lay-filter="formDemo">提交</button>
+      <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+layui.use('form', function(){  
+  var form = layui.form;
+  
+  //监听提交
+  form.on('submit(formDemo)', function(data){    
+    return true;
+  });
+});
+</script>
+{% endblock %}

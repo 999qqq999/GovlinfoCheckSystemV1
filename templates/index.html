@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}政府信息检查系统 - 首页{% endblock %}
+
+{% block content_title %}欢迎使用政府信息检查系统{% endblock %}
+
+{% block content %}
+<div class="layui-carousel" id="test1">
+  <div carousel-item>
+    <div>信息录入</div>
+    <div>信息查询</div>
+    <div>信息审核</div>
+    <div>统计分析</div>
+  </div>
+</div>
+
+<div class="layui-row layui-col-space15">
+  <div class="layui-col-md4">
+    <div class="layui-card">
+      <div class="layui-card-header">信息录入</div>
+      <div class="layui-card-body">
+        <p>快速录入政府信息，支持多种格式和附件上传。</p>
+        <a href="{{ url_for('main.info_add') }}" class="layui-btn layui-btn-primary">立即录入</a>
+      </div>
+    </div>
+  </div>
+  <div class="layui-col-md4">
+    <div class="layui-card">
+      <div class="layui-card-header">信息查询</div>
+      <div class="layui-card-body">
+        <p>按条件查询政府信息，支持关键词搜索和高级筛选。</p>
+        <a href="{{ url_for('main.info_list') }}" class="layui-btn layui-btn-primary">立即查询</a>
+      </div>
+    </div>
+  </div>
+  <div class="layui-col-md4">
+    <div class="layui-card">
+      <div class="layui-card-header">信息审核</div>
+      <div class="layui-card-body">
+        <p>审核发布的政府信息，确保信息的准确性和合法性。</p>
+        <a href="#" class="layui-btn layui-btn-primary">立即审核</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// 检查layui是否加载成功，如果未加载则尝试重新加载
+if (typeof layui === 'undefined') {
+    console.log('layui未加载，尝试重新加载...');
+    var script = document.createElement('script');
+    script.src = '{{ url_for('static', filename='layui/layui.js') }}';
+    script.onload = function() {
+        initLayui();
+    };
+    document.head.appendChild(script);
+} else {
+    initLayui();
+}
+
+function initLayui() {
+    layui.use(['carousel', 'form'], function(){
+        var carousel = layui.carousel;
+        
+        //建造实例
+        carousel.render({
+            elem: '#test1'
+            ,width: '100%' //设置容器宽度
+            ,height: 300
+            ,arrow: 'always' //始终显示箭头
+            ,anim: 'fade' //切换动画方式
+        });
+    });
+}
+</script>
+{% endblock %}

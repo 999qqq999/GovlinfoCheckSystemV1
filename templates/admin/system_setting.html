@@ -1,0 +1,48 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="layui-card">
+    <div class="layui-card-header">系统设置</div>
+    <div class="layui-card-body">
+        <form class="layui-form" method="POST">
+            <div class="layui-form-item">
+                <label class="layui-form-label">应用名称</label>
+                <div class="layui-input-block">
+                    <input type="text" name="app_name" value="{{ setting.app_name }}" required lay-verify="required" placeholder="请输入应用名称" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            
+            <div class="layui-form-item">
+                <label class="layui-form-label">LOGO URL</label>
+                <div class="layui-input-block">
+                    <input type="text" name="logo_url" value="{{ setting.logo_url }}" placeholder="请输入LOGO图片URL" autocomplete="off" class="layui-input">
+                    <div class="layui-form-mid layui-word-aux">建议尺寸：80x80像素</div>
+                </div>
+            </div>
+            
+            {% if setting.logo_url %}
+            <div class="layui-form-item">
+                <label class="layui-form-label">当前LOGO</label>
+                <div class="layui-input-block">
+                    <img src="{{ setting.logo_url }}" alt="当前LOGO" style="max-width: 100px; max-height: 100px;">
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="save-setting">保存设置</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+layui.use('form', function() {
+    var form = layui.form;
+    form.render();
+});
+</script>
+{% endblock %}

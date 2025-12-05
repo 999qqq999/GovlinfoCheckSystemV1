@@ -1,0 +1,41 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="layui-card">
+    <div class="layui-card-header">
+        <div class="layui-row">
+            <div class="layui-col-md10">用户管理</div>
+            <div class="layui-col-md2" style="text-align: right;">
+                <a href="{{ url_for('main.admin_user_add') }}" class="layui-btn layui-btn-sm layui-btn-normal">添加用户</a>
+            </div>
+        </div>
+    </div>
+    <div class="layui-card-body">
+        <table class="layui-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>用户名</th>
+                    <th>邮箱</th>
+                    <th>角色</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ '管理员' if user.role == 1 else '普通用户' }}</td>
+                    <td>
+                        <a href="{{ url_for('main.admin_user_edit', id=user.id) }}" class="layui-btn layui-btn-sm layui-btn-primary">编辑</a>
+                        <a href="{{ url_for('main.admin_user_delete', id=user.id) }}" class="layui-btn layui-btn-sm layui-btn-danger" onclick="return confirm('确定要删除该用户吗？');">删除</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

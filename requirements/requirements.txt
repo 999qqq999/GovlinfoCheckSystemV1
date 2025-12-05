@@ -1,0 +1,22 @@
+# Flask框架
+Flask==3.1.2
+
+# 数据库相关
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.1.0
+
+# 环境变量
+python-dotenv==1.2.1
+
+# 用户认证
+Flask-Login==0.6.3
+
+# 其他依赖
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+Werkzeug==3.1.4
+SQLAlchemy==2.0.44
+alembic==1.17.2
+blinker==1.9.0
+click==8.3.1

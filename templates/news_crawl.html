@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}政府信息检查系统 - 百度资讯抓取{% endblock %}
+
+{% block content_title %}百度资讯抓取{% endblock %}
+
+{% block content %}
+<div class="layui-card">
+  <div class="layui-card-header">新闻抓取</div>
+  <div class="layui-card-body">
+    <form class="layui-form" action="{{ url_for('main.news_crawl') }}" method="post">
+      <div class="layui-form-item">
+        <label class="layui-form-label">抓取关键字</label>
+        <div class="layui-input-block">
+          <input type="text" name="keyword" value="{{ keyword or '' }}" placeholder="请输入要抓取的新闻关键字" autocomplete="off" class="layui-input">
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <div class="layui-input-block">
+          <button class="layui-btn" lay-submit lay-filter="formDemo">开始抓取</button>
+          <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if news_list %}
+<div class="layui-card">
+  <div class="layui-card-header">抓取结果 (共 {{ news_list|length }} 条)</div>
+  <div class="layui-card-body">
+    <table class="layui-table">
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>标题</th>
+          <th>概要</th>
+          <th>来源</th>
+          <th>封面</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for news in news_list %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ news.title }}</td>
+          <td>{{ news.summary[:100] }}{% if news.summary|length > 100 %}...{% endif %}</td>
+          <td>{{ news.source }}</td>
+          <td>
+            {% if news.cover %}
+            <img src="{{ news.cover }}" alt="封面" style="max-width: 100px; max-height: 80px;">
+            {% else %}
+            <span class="layui-badge layui-badge-gray">无封面</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ news.url }}" target="_blank" class="layui-btn layui-btn-xs">查看原文</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+layui.use(['form', 'table'], function(){  
+  var form = layui.form;
+  var table = layui.table;
+  
+  //监听提交
+  form.on('submit(formDemo)', function(data){    
+    // 表单提交由浏览器默认处理
+    return true;
+  });
+});
+</script>
+{% endblock %}

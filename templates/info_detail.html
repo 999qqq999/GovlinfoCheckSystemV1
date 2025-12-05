@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}政府信息检查系统 - 信息详情{% endblock %}
+
+{% block content_title %}信息详情{% endblock %}
+
+{% block content %}
+<div class="layui-card">
+  <div class="layui-card-header">基本信息</div>
+  <div class="layui-card-body">
+    <table class="layui-table">
+      <tr>
+        <th>ID</th>
+        <td>{{ info.id }}</td>
+      </tr>
+      <tr>
+        <th>标题</th>
+        <td>{{ info.title }}</td>
+      </tr>
+      <tr>
+        <th>作者</th>
+        <td>{{ info.author }}</td>
+      </tr>
+      <tr>
+        <th>创建时间</th>
+        <td>{{ info.create_time.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      </tr>
+      <tr>
+        <th>更新时间</th>
+        <td>{{ info.update_time.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      </tr>
+      <tr>
+        <th>状态</th>
+        <td>
+          {% if info.status == 0 %}
+          <span class="layui-badge">待审核</span>
+          {% elif info.status == 1 %}
+          <span class="layui-badge layui-badge-normal">已通过</span>
+          {% else %}
+          <span class="layui-badge layui-badge-danger">已拒绝</span>
+          {% endif %}
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="layui-card" style="margin-top: 20px;">
+  <div class="layui-card-header">信息内容</div>
+  <div class="layui-card-body">
+    <p>{{ info.content }}</p>
+  </div>
+</div>
+
+<div class="layui-btn-container" style="margin-top: 20px;">
+  <a href="{{ url_for('main.info_edit', id=info.id) }}" class="layui-btn layui-btn-normal">编辑</a>
+  <a href="{{ url_for('main.info_list') }}" class="layui-btn layui-btn-primary">返回列表</a>
+</div>
+{% endblock %}
